@@ -1,6 +1,6 @@
-# Phase D.2 — SLO status page: pings the deployed API health endpoint every
-# 15 minutes and appends one line to status/health.log (rolling, capped at the
-# last 100 probes), which doubles as a static status page (status/health.log
+# Phase D.2 — SLO status page: pings the deployed API health endpoint hourly
+# and appends one line to status/health.log (rolling, capped at the last 100
+# probes), which doubles as a static status page (status/health.log
 # is visible in the repo). The scheduled run turns red when the service is
 # down — that IS the SLO signal.
 #
@@ -14,7 +14,7 @@ name: status-page
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "0 * * * *"
   workflow_dispatch: {}
 
 permissions:

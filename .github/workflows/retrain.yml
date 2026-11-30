@@ -159,7 +159,13 @@ jobs:
             model_bench/MODEL_CARD.md \
             model_bench/best_model.joblib model_bench/best_model.joblib.sig \
             model_bench/risk_model_bundle.joblib model_bench/risk_model_bundle.joblib.sig
-          git commit -m "chore(retrain): refresh models + metadata (seed ${{ steps.seed.outputs.next }})" || exit 0
+          # Only skip when there is genuinely nothing staged; a failed commit
+          # (hooks, lock, identity) must fail the job instead of exiting 0.
+          if git diff --cached --quiet; then
+            echo "No model changes to commit — exiting."
+            exit 0
+          fi
+          git commit -m "chore(retrain): refresh models + metadata (seed ${{ steps.seed.outputs.next }})"
           git push -f -u origin "$branch"
           url=$(gh pr create --base main --head "$branch" \
             --title "chore(retrain): refresh models + metadata (PR-AUC ${{ steps.gate.outputs.pr_auc }})" \
