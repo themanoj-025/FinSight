@@ -1,1 +1,2 @@
-cohort,recall,support
+cohort,recall,support,disparity_ratio
+retiree,1.0,1,1.0
