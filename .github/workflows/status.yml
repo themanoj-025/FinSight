@@ -61,12 +61,15 @@ jobs:
       - name: Commit status log
         if: always()
         run: |
-          # The ping step may have exited early (STATUS_URL unset → no probe →
-          # no status/ dir created), but this step still runs and `git add` on
-          # a missing pathspec fails. Ensure the file always exists so the add
-          # is a no-op in that case (git diff --cached --quiet handles it).
-          mkdir -p status
-          [ -f status/health.log ] || : > status/health.log
+          # The ping step exits early (no status/ dir) when STATUS_URL is
+          # unset — that is the documented pre-deploy no-op. Do NOT fabricate
+          # an empty log first: a new *empty* file still counts as a staged
+          # change, so this step committed one every hour and branch
+          # protection then rejected the push, turning a no-op into a red run.
+          if [ ! -s status/health.log ]; then
+            echo "no status log to commit (probe skipped — STATUS_URL unset)"
+            exit 0
+          fi
           git config user.name "finsight-bot"
           git config user.email "noreply@github.com"
           git add status/health.log

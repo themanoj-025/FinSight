@@ -75,7 +75,7 @@ markupsafe==3.0.4
     # via jinja2
 matplotlib==3.11.2
     # via finsight-agent (pyproject.toml)
-narwhals==2.29.0
+narwhals==2.30.0
     # via
     #   altair
     #   lightgbm
@@ -91,7 +91,7 @@ numpy==2.4.6
     #   scikit-learn
     #   scipy
     #   streamlit
-opentelemetry-api==1.45.2
+opentelemetry-api==1.45.3
     # via fastapi
 packaging==26.4
     # via
@@ -99,7 +99,7 @@ packaging==26.4
     #   matplotlib
     #   plotly
     #   streamlit
-pandas==3.1.1
+pandas==3.1.2
     # via
     #   finsight-agent (pyproject.toml)
     #   streamlit
