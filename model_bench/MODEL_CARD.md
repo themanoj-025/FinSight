@@ -7,8 +7,8 @@
 - **Task:** per-transaction fraud-risk scoring (rare positive class, binary)
 - **Selection:** pr_auc (mean over TimeSeriesSplit CV) — TimeSeriesSplit(k=5)
 - **Selection policy:** best mean CV PR-AUC, preferring the SHAP-capable model (Gradient Boosting (LightGBM)) when within 1 CV std of the leader (explainability tie-break, see KNOWN_LIMITATIONS)
-- **Training timestamp (UTC):** 2026-11-30T12:42:13.306649+00:00
-- **Git commit:** a92ca0fbba8aab03fc3f3bd666165d39184f1472
+- **Training timestamp (UTC):** 2026-12-07T12:25:37.152074+00:00
+- **Git commit:** ca63d7fba9ff3c6810bfe49bf2e9cbe36a68ecfe
 - **Bundle signature:** hmac-sha256 (key origin: demo-default)
 
 ## Intended use
@@ -22,24 +22,26 @@
 ## Training data
 - **Provenance:** synthetic (deterministic generator, seed 42), 
   no real PII.
-- **Size:** 62,705 rows (47,028 train / 
-15,677 temporal holdout), fraud rate 0.1%.
+- **Size:** 63,281 rows (47,460 train / 
+15,821 temporal holdout), fraud rate 0.1%.
 - **Personas:** 2002 total (2 focal) 
 from 6 archetypes.
 - **Features:** 32 strictly backward-looking 
 features (no temporal leakage).
 
 ## Performance
-- **CV (mean ± std):** PR-AUC 0.3365 ± 0.1996 · ROC-AUC 0.9913 ± 
-0.0129 · F1 0.2195 ± 
-0.1662
-- **Holdout:** precision 1.0000; recall 1.0000; f1 1.0000; roc auc 1.0000; pr auc 1.0000.
+- **CV (mean ± std):** PR-AUC 0.3860 ± 0.2604 · ROC-AUC 0.9967 ± 
+0.0030 · F1 0.1943 ± 
+0.2440
+- **Holdout:** precision 1.0000; recall 0.4545; f1 0.6250; roc auc 0.9988; pr auc 0.7159.
 
 ### Per-archetype recall (holdout) — the interview-relevant view
 
 | Archetype | Recall @ 0.5 | Support |
 | --- | ---: | ---: |
-| slow_balance_drain | 1.0000 | 1 |
+| account_takeover | 0.5000 | 2 |
+| slow_balance_drain | 0.8000 | 5 |
+| subscription_creep | 0.0000 | 4 |
 
 **Known failure modes:** the adversarial tier (mimicry, account takeover, 
 seasonal mimicry) has materially lower recall than the easy/medium tiers — 
@@ -51,11 +53,13 @@ most structural fraud.
 
 | Cohort | Recall | Support |
 | --- | ---: | ---: |
-| retiree | 1.0000 | 1 |
+| dual_income_family | 0.8000 | 5 |
+| gig_worker | 0.0000 | 1 |
+| small_business_owner | 0.2000 | 5 |
 
 ## Calibration
-- **Brier score:** 0.0000
-- **Expected calibration error (ECE):** 0.0000
+- **Brier score:** 0.0004
+- **Expected calibration error (ECE):** 0.0004
 
 ## Ethical considerations
 - The dataset is **fully synthetic** — no real PII, no real accounts, no real 
