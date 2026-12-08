@@ -1,2 +1,4 @@
 cohort,recall,support,disparity_ratio
-retiree,1.0,1,1.0
+dual_income_family,0.8,5,inf
+gig_worker,0.0,1,inf
+small_business_owner,0.2,5,inf

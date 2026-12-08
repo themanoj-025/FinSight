@@ -1,2 +1,4 @@
 archetype,recall,precision,support
-slow_balance_drain,1.0,1.0,1
+account_takeover,0.5,0.5,2
+slow_balance_drain,0.8,0.8,5
+subscription_creep,0.0,0.0,4
