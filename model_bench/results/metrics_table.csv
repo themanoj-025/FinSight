@@ -1,7 +1,7 @@
 model,pr_auc_mean,pr_auc_std,roc_auc_mean,roc_auc_std,f1_mean,f1_std
-Logistic Regression,0.1251,0.0911,0.8142,0.2445,0.1169,0.0999
-Random Forest,0.4085,0.2337,0.9336,0.0972,0.0,0.0
-Gradient Boosting (LightGBM),0.386,0.2604,0.9967,0.003,0.1943,0.244
-SGD (linear SVM),0.0257,0.0437,0.785,0.2332,0.0461,0.0786
-Isolation Forest,0.1161,0.1096,0.9852,0.0108,0.0085,0.0041
-MLP Autoencoder (recon. error),0.2914,0.2229,0.9967,0.0019,0.0188,0.0272
+Logistic Regression,0.6164,0.3538,0.999,0.0015,0.3855,0.1902
+Random Forest,0.7654,0.2881,0.9998,0.0003,0.2667,0.2261
+Gradient Boosting (LightGBM),0.7938,0.2303,0.9994,0.0011,0.6214,0.1854
+SGD (linear SVM),0.0208,0.0295,0.9429,0.0557,0.0391,0.0545
+Isolation Forest,0.0617,0.0565,0.9845,0.012,0.0064,0.0042
+MLP Autoencoder (recon. error),0.3201,0.1799,0.9986,0.0012,0.0359,0.0538
