@@ -153,7 +153,8 @@ def _clamped_cumsum(delta: np.ndarray, opening: float, clamp_hi: bool) -> np.nda
         out = t - np.maximum.accumulate(np.maximum(t, 0.0))
     else:
         out = t - np.minimum.accumulate(np.minimum(t, 0.0))
-    return out[1:]
+    res: np.ndarray = out[1:]
+    return res
 
 
 def _resolve_drains(
