@@ -232,3 +232,6 @@ logs/
 # Local tool caches
 .pyre/
 .hypothesis/
+
+# Security: additional credential, key & token exclusions
+token.json
