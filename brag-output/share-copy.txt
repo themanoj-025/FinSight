@@ -1,0 +1,1 @@
+In fraud detection (~2% positive class), accuracy lies. FinSight Agent benchmarks 6 models with honest 5-fold temporal PR-AUC, explains every flagged charge with LightGBM TreeSHAP, and answers questions through a tool-grounded Claude agent (with a 100% offline narrator fallback). Try it locally in 3 commands: https://github.com/themanoj-025/FinSight

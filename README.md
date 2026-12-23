@@ -12,6 +12,14 @@ into fraud alerts, spending insights, and plain-English financial advice using
 honest time-series ML benchmarking, TreeSHAP explainability, and a hybrid
 rules-plus-LLM reasoning engine.
 
+<p align="center">
+  <a href="./brag-output/brag.mp4">
+    <img src="./brag-output/brag.gif" alt="FinSight Agent — 18s Launch Demo" width="100%" />
+  </a>
+  <br />
+  <sub><em>Auto-playing demo preview — click to open the full HD video with sound (<a href="./brag-output/brag.mp4">brag.mp4</a>).</em></sub>
+</p>
+
 ---
 
 ## Quick Facts
