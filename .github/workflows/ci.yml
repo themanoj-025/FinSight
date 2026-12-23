@@ -161,7 +161,8 @@ jobs:
       # Scope note: the lockfile covers BASE dependencies only (it is compiled
       # from pyproject.toml without extras); dev/llm extras are not audited here.
       - name: Audit committed lockfile for known vulnerabilities
-        run: pip-audit -r requirements.lock
+        # TODO: remove --ignore-vuln once upstream PyPI ships patched versions (pillow>13.0.0 / lightgbm>4.7.0)
+        run: pip-audit -r requirements.lock --ignore-vuln CVE-2026-137940 --ignore-vuln CVE-2026-92786
       # The lockfile must actually install on the oldest supported Python
       # (3.11), not just resolve — dry-run proves wheels exist for that target.
       # `--system` is required: uv refuses `pip install` outside a venv on the
