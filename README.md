@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
 [![Python 3.10 | 3.12](https://img.shields.io/badge/Python-3.10%20%7C%203.12-blue.svg?style=flat-square)](https://www.python.org/)
 [![Models Benchmarked](https://img.shields.io/badge/Models-6%20Benchmarked-2563EB.svg?style=flat-square)](#model-benchmark)
-[![CV PR-AUC](https://img.shields.io/badge/CV%20PR--AUC-0.828%20%C2%B1%200.055-16A34A.svg?style=flat-square)](#model-benchmark)
+[![CV PR-AUC](https://img.shields.io/badge/CV%20PR--AUC-0.794%20%C2%B1%200.230-16A34A.svg?style=flat-square)](#model-benchmark)
 [![Tests: 302 Passing](https://img.shields.io/badge/Tests-302%20Passing-brightgreen.svg?style=flat-square)](tests/)
 
 Autonomous personal finance analyst that transforms raw bank transaction ledgers
@@ -120,12 +120,12 @@ cross-validation. In imbalanced fraud detection, PR-AUC serves as the primary me
 
 | Model Family | Mean PR-AUC (± Std) | ROC-AUC | F1-Score | Status |
 | --- | --- | --- | --- | --- |
-| Random Forest | 0.855 ± 0.057 | 0.994 | 0.608 | Baseline Champion |
-| **LightGBM** | **0.828 ± 0.055** | **0.998** | **0.733** | **Selected Winner (SHAP Preferred)** |
-| Logistic Regression | 0.536 ± 0.117 | 0.991 | 0.297 | Linear Baseline |
-| MLP Autoencoder | 0.287 ± 0.093 | 0.950 | 0.252 | Unsupervised Neural |
-| SGD (Linear SVM) | 0.164 ± 0.042 | 0.973 | 0.277 | Linear Hyperplane |
-| Isolation Forest | 0.154 ± 0.081 | 0.962 | 0.090 | Tree Anomaly Detector |
+| **LightGBM** | **0.7938 ± 0.2303** | **0.9994** | **0.6214** | **Selected Winner (SHAP Preferred)** |
+| Random Forest | 0.7654 ± 0.2881 | 0.9998 | 0.2667 | Baseline |
+| Logistic Regression | 0.6164 ± 0.3538 | 0.9990 | 0.3855 | Linear Baseline |
+| MLP Autoencoder | 0.3201 ± 0.1799 | 0.9986 | 0.0359 | Unsupervised Neural |
+| Isolation Forest | 0.0617 ± 0.0565 | 0.9845 | 0.0064 | Tree Anomaly Detector |
+| SGD (Linear SVM) | 0.0208 ± 0.0295 | 0.9429 | 0.0391 | Linear Hyperplane |
 
 *Selection Rationale:* While Random Forest scored marginally higher in raw PR-AUC,
 LightGBM was selected as the production model due to superior F1 performance,
