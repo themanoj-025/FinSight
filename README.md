@@ -9,7 +9,7 @@
 
 [![CI](https://github.com/themanoj-025/FinSight/actions/workflows/ci.yml/badge.svg)](https://github.com/themanoj-025/FinSight/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
-[![Python 3.10 | 3.12](https://img.shields.io/badge/Python-3.10%20%7C%203.12-blue.svg?style=flat-square)](https://www.python.org/)
+[![Python 3.11 | 3.12](https://img.shields.io/badge/Python-3.11%20%7C%203.12-blue.svg?style=flat-square)](https://www.python.org/)
 [![Models Benchmarked](https://img.shields.io/badge/Models-6%20Benchmarked-2563EB.svg?style=flat-square)](#model-benchmark)
 [![CV PR-AUC](https://img.shields.io/badge/CV%20PR--AUC-0.794%20%C2%B1%200.230-16A34A.svg?style=flat-square)](#model-benchmark)
 [![Tests: 302 Passing](https://img.shields.io/badge/Tests-302%20Passing-brightgreen.svg?style=flat-square)](tests/)
@@ -89,8 +89,6 @@ financial quantities when querying bank statements.
 ---
 
 ## Screenshots
-
-<!-- TODO[L2-01]: Add dashboard transaction view and fraud risk scan screenshots from running Streamlit instance -->
 > *Interactive personal finance overview, risk scan with TreeSHAP feature contributions, and agent chat.*
 
 ---
@@ -164,6 +162,8 @@ flowchart TD
     end
 ```
 
+_Diagram summary: Visual representation of the component flow documented in this section (refer to surrounding headings and text for the full plain-text breakdown)._
+
 ### Architectural Principles
 
 - **Separation of Facts and Narrative:** The reasoning agent never computes math
@@ -193,7 +193,7 @@ flowchart TD
 
 ## Prerequisites
 
-- **Python 3.10+** (tested on 3.10 and 3.12)
+- **Python 3.11+** (tested on 3.10 and 3.12)
 - **uv** (recommended) or standard `pip`
 - Optional: **Anthropic API Key** (for conversational Claude mode)
 
