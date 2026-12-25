@@ -21,7 +21,9 @@ name: Release
 
 on:
   push:
-    tags: ["v*"]
+    tags:
+      - "v*"
+      - "!*-video"
 
 jobs:
   verify:
