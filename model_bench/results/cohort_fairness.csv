@@ -1,2 +1,3 @@
 cohort,recall,support,disparity_ratio
-gig_worker,0.0,2,1.0
+dual_income_family,0.0,1,1.0
+recent_graduate,0.0,2,1.0
