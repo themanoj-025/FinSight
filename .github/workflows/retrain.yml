@@ -52,7 +52,9 @@ jobs:
       # committed counter (incremented in the PR), so re-running the workflow
       # with the same recorded seed reproduces the same metrics.
       - name: Regenerate data with fixed seed
-        run: python generate_data.py --tier demo --days 90 --seed "${{ inputs.seed || steps.seed.outputs.next }}" --config config.yaml
+        env:
+          SEED: ${{ inputs.seed || steps.seed.outputs.next }}
+        run: python generate_data.py --tier demo --days 90 --seed "$SEED" --config config.yaml
 
       - name: Retrain + benchmark
         run: python model_bench/train_and_compare.py --data data/transactions.csv --config config.yaml
