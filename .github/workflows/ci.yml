@@ -271,8 +271,10 @@ jobs:
         # data-realism job owns the 60s demo budget); bench runs under a
         # 900s regression gate vs the ~299s baseline measured 2026-08-08 (the
         # old O(n^2)-scale generator blew past 600s — Data-Gen §1).
+        env:
+          TIER: ${{ github.event.inputs.tier || 'demo' }}
         run: |
-          TIER="${{ github.event.inputs.tier || 'demo' }}" python - <<'EOF'
+          python - <<'EOF'
           import os, subprocess, sys, time
           tier = os.environ["TIER"]
           budget = 900 if tier == "bench" else None
@@ -289,8 +291,10 @@ jobs:
               sys.exit(1)
           EOF
       - name: Train + benchmark (wall-clock gate when bench)
+        env:
+          TIER: ${{ github.event.inputs.tier || 'demo' }}
         run: |
-          TIER="${{ github.event.inputs.tier || 'demo' }}" python - <<'EOF'
+          python - <<'EOF'
           import os, subprocess, sys, time
           tier = os.environ["TIER"]
           data = "data/transactions.parquet" if tier == "bench" else "data/transactions.csv"
