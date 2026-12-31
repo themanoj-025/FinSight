@@ -2,7 +2,7 @@
 # multi-arch index digest as of 2026-09-23 (resolves to 3.11.16-slim-trixie).
 # A digest pin makes the build deterministic and immune to tag mutations
 # upstream; bump it deliberately with a re-audit.
-FROM python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+FROM python:3.14-slim@sha256:6d1ef73b35eb9aa9e2e268517bc82e2e8ec7a74dbac397b46c70b020331084d0
 
 ENV PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
