@@ -150,7 +150,7 @@ starlette==1.11.2
     # via
     #   fastapi
     #   streamlit
-streamlit==1.68.0
+streamlit==1.69.0
     # via finsight-agent (pyproject.toml)
 threadpoolctl==3.8.0
     # via scikit-learn
