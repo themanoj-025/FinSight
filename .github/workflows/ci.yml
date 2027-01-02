@@ -23,8 +23,7 @@ env:
 concurrency:
   # Cancel superseded runs for the same branch/PR to save CI minutes.
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
-
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read   # CI never writes to the repo; retrain.yml is the only writer
 
